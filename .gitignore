@@ -1,6 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
+*.pyc
 *.pyo
 *.pyd
 .Python
@@ -28,3 +29,8 @@ secrets.py
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Banco de dados local e uploads de usuários (não versionar)
+database.db
+statics/uploads/*
+!statics/uploads/.gitkeep

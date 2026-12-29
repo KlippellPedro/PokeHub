@@ -1,3 +1,4 @@
+import os
 import sqlite3
 from config import DATABASE
 from werkzeug.security import generate_password_hash
@@ -53,12 +54,15 @@ def init_db():
     )''')
     
     # Verifica se o administrador padrão já existe antes de inserir
-    admin_email = '***REMOVIDO***'
+    # Em produção, defina ADMIN_EMAIL/ADMIN_PASSWORD no ambiente. Os fallbacks
+    # abaixo servem apenas para desenvolvimento local.
+    admin_email = os.environ.get('ADMIN_EMAIL', '***REMOVIDO***')
+    admin_password = os.environ.get('ADMIN_PASSWORD', 'dev-only-admin-password')
     cursor.execute("SELECT id FROM usuarios WHERE email = ?", (admin_email,))
     if not cursor.fetchone():
         cursor.execute('''INSERT INTO usuarios(nome, email, senha, foto, is_admin) 
                        VALUES (?, ?, ?, ?, 1)''', 
-                       ('Admin', admin_email, generate_password_hash('***REMOVIDO***'), 'default.png'))
+                       ('Admin', admin_email, generate_password_hash(admin_password), 'default.png'))
 
     conn.commit()
     cursor.close()

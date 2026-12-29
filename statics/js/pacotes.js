@@ -163,7 +163,7 @@ async function abrirPacote(boosterId) {
             wrapper.innerHTML = `
                 <div class="card-inner" onclick="this.classList.toggle('flipped')">
                     <div class="card-back">
-                        <img src="/static/uploads/utilidade/tcg-card-back.jpg" alt="Verso" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
+                        <img src="/static/img/utilidade/tcg-card-back.jpg" alt="Verso" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
                     </div>
                     <div class="card-front card-revelado ${classeRar}">
                         <div class="card-topo" style="background:linear-gradient(135deg,${corTipo}dd,${corTipo}88)">

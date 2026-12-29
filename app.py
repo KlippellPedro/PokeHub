@@ -1,3 +1,4 @@
+import os
 from flask import Flask, redirect, url_for, session, g # Importar 'g'
 from database import init_db
 from routes.auth_routes import bp as auth_bp
@@ -42,4 +43,4 @@ def index():
     return redirect(url_for('user.index'))
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=os.environ.get('FLASK_DEBUG', '').lower() in ('1', 'true', 'yes'))
