@@ -2,6 +2,8 @@
 
 O **PokéHub** é uma aplicação web completa voltada para entusiastas de Pokémon, unindo uma Pokédex avançada, sistemas de jogos, gerenciamento de equipe e uma área administrativa robusta. O projeto foca em uma interface moderna utilizando **Glassmorphism** e integração em tempo real com a **PokeAPI**.
 
+![Tela inicial do PokéHub](docs/screenshots/home.png)
+
 ## Tecnologias Utilizadas
 
 - **Backend:** Python com [Flask](https://flask.palletsprojects.com/)
@@ -45,22 +47,47 @@ O design foi construído sob o conceito de **Glassmorphism**, utilizando transpa
 1.  **Clone o repositório:**
 
     ```bash
-    git clone https://github.com/seu-usuario/Pokemon-site.git
+    git clone https://github.com/KlippellPedro/PokeHub.git
     ```
 
-2.  **Instale as dependências:**
+    ```bash
+    cd PokeHub
+    ```
+
+2.  **Crie e ative um ambiente virtual:**
+
+    ```bash
+    python -m venv venv
+    # Linux/macOS:
+    source venv/bin/activate
+    # Windows (PowerShell):
+    # .\venv\Scripts\Activate.ps1
+    ```
+
+3.  **Instale as dependências:**
 
     ```bash
     pip install -r requirements.txt
     ```
 
-3.  **Inicie a aplicação:**
+4.  **(Opcional) Configure as variáveis de ambiente:**
+
+    Sem elas, o projeto usa valores padrão apenas para desenvolvimento local.
+    Para qualquer uso além disso, defina `SECRET_KEY` e `ADMIN_PASSWORD`
+    (e, se quiser, `ADMIN_EMAIL` e `FLASK_DEBUG=1` para depuração):
+
+    ```bash
+    export SECRET_KEY="troque-por-um-valor-secreto"
+    export ADMIN_PASSWORD="troque-por-uma-senha-forte"
+    ```
+
+5.  **Inicie a aplicação:**
 
     ```bash
     python app.py
     ```
 
-4.  **Acesse no navegador:**
+6.  **Acesse no navegador:**
     `http://127.0.0.1:5000`
 
 ---
@@ -71,4 +98,4 @@ Este projeto foi desenvolvido com foco em performance de rede, minimizando chama
 
 ---
 
-_Desenvolvido por Pedro Nadalon Klippel - 2024_
+_Desenvolvido por Pedro Nadalon Klippel - 2026_
